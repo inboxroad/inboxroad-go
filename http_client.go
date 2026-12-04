@@ -25,7 +25,11 @@ func NewHTTPClient(options HTTPClientOptionsInterface) *HTTPClient {
 		SetHeader("User-Agent", "inboxroad-api/inboxroad-go")
 
 	if options.GetAPIKey() != "" {
-		httpClient.SetAuthScheme(options.GetAuthScheme()).SetAuthToken(options.GetAPIKey())
+		if options.GetAuthScheme() == authSchemeXAPIKey {
+			httpClient.SetHeader(authSchemeXAPIKey, options.GetAPIKey())
+		} else {
+			httpClient.SetAuthScheme(options.GetAuthScheme()).SetAuthToken(options.GetAPIKey())
+		}
 	}
 
 	if options.GetTLSConfig() != nil {
