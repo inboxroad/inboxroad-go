@@ -26,6 +26,11 @@ type HTTPClientOptions struct {
 	tlsConfig  *tls.Config
 }
 
+const (
+	authSchemeBasic   = "Basic"
+	authSchemeXAPIKey = "X-API-Key"
+)
+
 func (h *HTTPClientOptions) SetHostURL(url string) HTTPClientOptionsInterface {
 	h.hostURL = url
 
@@ -79,7 +84,7 @@ func (h HTTPClientOptions) GetTLSConfig() *tls.Config {
 func NewHTTPClientOptions() HTTPClientOptionsInterface {
 	return &HTTPClientOptions{ //nolint:exhaustivestruct
 		hostURL:    "https://webapi.inboxroad.com/api/v1",
-		authScheme: "Basic",
+		authScheme: authSchemeXAPIKey,
 		apiKey:     "",
 		timeout:    time.Second * 30, //nolint:gomnd
 	}
