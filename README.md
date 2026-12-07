@@ -140,15 +140,25 @@ Without these, the tests will run but no email will ever be sent.
 Run the tests with:
 ```bash
 $ go test ./...
-``` 
+```
+
+## API resources
+
+Use `client.Resources()` to retrieve bounces and complaints, list or create
+contact lists and contacts, and read email templates and their usage.
+
+```go
+response, err := client.Resources().Bounces(url.Values{"page": {"1"}})
+```
+
+See the [API documentation](https://webapi.inboxroad.com/overview/) for
+supported filters and request payloads. The response exposes the HTTP status
+and raw JSON body.
 
 ## SDKs in other languages
 
-| SDK | Sending (v1) | Bounces | Complaints | Contact lists & contacts (v2) | Email templates (v2) |
-| --- | --- | --- | --- | --- | --- |
-| [inboxroad-php](https://github.com/inboxroad/inboxroad-php) | ✅ | — | — | — | — |
-| [inboxroad-go](https://github.com/inboxroad/inboxroad-go) | ✅ | — | — | — | — |
-| [inboxroad-python](https://github.com/inboxroad/inboxroad-python) | ✅ | ✅ | ✅ | ✅ | ✅ |
-
-## Bug Reports
-Report [here](https://github.com/inboxroad/inboxroad-go/issues).
+| SDK | Send email (v1) | Bounces and complaints (v1) | Contact lists and contacts (v2) | Email templates (v2) |
+| --- | --- | --- | --- | --- |
+| [PHP](https://github.com/inboxroad/inboxroad-php) | Yes | Yes | List and create | Read and inspect usage |
+| [Go](https://github.com/inboxroad/inboxroad-go) | Yes | Yes | List and create | Read and inspect usage |
+| [Python](https://github.com/inboxroad/inboxroad-python) | Yes | Yes | List/create lists and create contacts | Read and inspect usage |
