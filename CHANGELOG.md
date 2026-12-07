@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Added v1 bounce and complaint retrieval.
 - Added v2 contact list and contact listing and creation, and read-only template and template usage access.
